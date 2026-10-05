@@ -1,0 +1,26 @@
+# Core
+requests>=2.31
+Pillow>=10.0
+numpy>=1.26
+pandas>=2.1
+tqdm>=4.66
+ImageHash>=4.3
+opencv-python-headless>=4.9
+scikit-image>=0.22
+scikit-learn>=1.4
+# Models (pretrained inference only)
+torch>=2.2
+torchvision>=0.17
+transformers>=4.40
+diffusers>=0.30
+accelerate>=0.28
+safetensors>=0.4
+sentencepiece>=0.2
+lpips>=0.1.4
+huggingface_hub>=0.23
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+scipy>=1.11
+pytest>=8
+httpx>=0.27

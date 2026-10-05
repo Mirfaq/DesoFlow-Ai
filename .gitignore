@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+data/raw/*
+data/processed/*
+data/annotations/*.csv
+data/annotations/*.jsonl
+data/splits/*
+outputs/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/annotations/.gitkeep
+!data/splits/.gitkeep
+!outputs/.gitkeep
+
+# run artefacts, caches and private material (not for the repo)
+*.log
+*.err
+pip_install.*
+nohup.out
+models_cache/
+docs/fyp_report_text.txt
+outputs/smoke/
+dl_*.py
+smoke_test.py
