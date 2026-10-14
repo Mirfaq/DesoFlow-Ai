@@ -1,0 +1,16 @@
+{
+  "total_images": 120,
+  "this_run": {
+    "kept": 106,
+    "rejected": {
+      "download_failed": 234,
+      "duplicate_phash": 3,
+      "too_small": 6
+    }
+  },
+  "sources_live": [
+    "openverse",
+    "cleveland",
+    "artic"
+  ]
+}
