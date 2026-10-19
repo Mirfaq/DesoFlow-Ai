@@ -1,0 +1,125 @@
+/* ─────────────────────────────────────────────────────────────
+   DesoFlow design tokens
+   Brand: deep navy + soft pink on a white ground.
+   Light is the default; dark is applied with html[data-theme="dark"].
+   Every colour in the product comes from here, never hard-coded.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* brand palette */
+  --navy-950: #071522;
+  --navy-900: #0a1f35;
+  --navy-800: #0e2944;
+  --navy-700: #17395d;
+  --navy-600: #264b76;
+  --navy-300: #8ea3bd;
+  --navy-100: #e8edf4;
+  --pink-600: #e48aa3;
+  --pink-500: #f5b2c3;
+  --pink-400: #f8c6d3;
+  --pink-200: #fcdfe7;
+  --pink-100: #fef0f4;
+
+  /* semantic: light */
+  --bg: #ffffff;
+  --bg-sub: #f7f8fb;
+  --bg-inset: #eff2f7;
+  --surface: #ffffff;
+  --surface-2: #f7f8fb;
+  --surface-hover: #f1f4f9;
+  --line: #e2e7ef;
+  --line-strong: #c9d1de;
+
+  --ink: #0e2944;
+  --ink-2: #4b5c73;
+  --ink-3: #7b8899;
+  --ink-inverse: #ffffff;
+
+  --primary: #0e2944;
+  --primary-hover: #17395d;
+  --on-primary: #ffffff;
+  --accent: #f5b2c3;
+  --accent-hover: #f1a0b5;
+  --on-accent: #0e2944;
+  --accent-soft: #fef0f4;
+  --accent-ink: #b0405f;
+  --ring: rgba(245, 178, 195, 0.65);
+
+  --success: #1f7a5a;
+  --success-soft: #e4f4ed;
+  --danger: #c0344f;
+  --danger-soft: #fdecef;
+  --info-soft: #e8edf4;
+
+  /* editor surfaces */
+  --canvas-bg: #eceff5;
+  --canvas-dot: #cdd4e0;
+  --artboard: #ffffff;
+  --panel: #ffffff;
+  --panel-head: #fbfcfe;
+
+  --shadow-xs: 0 1px 2px rgba(14, 41, 68, 0.06);
+  --shadow-sm: 0 1px 3px rgba(14, 41, 68, 0.08), 0 1px 2px rgba(14, 41, 68, 0.05);
+  --shadow-md: 0 6px 18px rgba(14, 41, 68, 0.09), 0 2px 4px rgba(14, 41, 68, 0.05);
+  --shadow-lg: 0 24px 56px rgba(14, 41, 68, 0.16), 0 4px 10px rgba(14, 41, 68, 0.06);
+
+  /* type */
+  --font-ui: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* radius + motion */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.18s;
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #08131f;
+  --bg-sub: #0b1a2a;
+  --bg-inset: #0f2033;
+  --surface: #0f2033;
+  --surface-2: #132840;
+  --surface-hover: #17304c;
+  --line: #1f3753;
+  --line-strong: #2d4a6b;
+
+  --ink: #eef2f8;
+  --ink-2: #a6b4c8;
+  --ink-3: #7388a0;
+  --ink-inverse: #0e2944;
+
+  --primary: #f5b2c3;
+  --primary-hover: #f8c6d3;
+  --on-primary: #0a1f35;
+  --accent: #f5b2c3;
+  --accent-hover: #f8c6d3;
+  --on-accent: #0a1f35;
+  --accent-soft: rgba(245, 178, 195, 0.12);
+  --accent-ink: #f5b2c3;
+  --ring: rgba(245, 178, 195, 0.4);
+
+  --success: #5fd1a3;
+  --success-soft: rgba(95, 209, 163, 0.12);
+  --danger: #ff8aa0;
+  --danger-soft: rgba(255, 138, 160, 0.12);
+  --info-soft: rgba(142, 163, 189, 0.14);
+
+  --canvas-bg: #061019;
+  --canvas-dot: #16293f;
+  --artboard: #ffffff;
+  --panel: #0c1b2d;
+  --panel-head: #0f2033;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 28px 60px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}

@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+
+# secrets: never commit real keys. Copy .env.example to .env.local and fill it in.
+.env
+.env.*
+!.env.example
+
+# logs and OS / editor noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+
+# generated artefacts
+*.zip
