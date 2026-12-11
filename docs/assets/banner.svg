@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#131118"/>
+      <stop offset="100%" stop-color="#1B1614"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="82%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#D4A373" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#D4A373" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#D4A373" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="14%" cy="80%" r="40%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D5B5"/>
+      <stop offset="50%" stop-color="#D4A373"/>
+      <stop offset="100%" stop-color="#A47148"/>
+    </linearGradient>
+    <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+      <path d="M 0 12 L 24 12 M 12 0 L 12 24" fill="none" stroke="#D4A373" stroke-opacity="0.03" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#weave)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow2)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="15.25" stroke="#D4A373" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Decorative textile / thread flow curves on the right -->
+  <g opacity="0.55">
+    <path d="M760 280 C840 180, 940 240, 1030 120 C1085 48, 1145 55, 1185 35" stroke="url(#gold)" stroke-width="1.5" stroke-opacity="0.45"/>
+    <path d="M790 295 C880 195, 965 255, 1055 135 C1108 65, 1160 72, 1192 55" stroke="url(#gold)" stroke-width="1" stroke-opacity="0.28"/>
+    <path d="M820 310 C915 215, 995 270, 1080 155 C1130 88, 1170 92, 1198 78" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.14"/>
+  </g>
+
+  <!-- Brand Mark: stylized woven diamond + needle thread -->
+  <g transform="translate(68, 72)">
+    <rect x="0" y="0" width="76" height="76" rx="18" fill="#18151C" stroke="url(#gold)" stroke-width="1.75"/>
+    <path d="M38 14 L60 38 L38 62 L16 38 Z" stroke="url(#gold)" stroke-width="2" fill="none"/>
+    <path d="M38 22 L52 38 L38 54 L24 38 Z" stroke="#F3D5B5" stroke-opacity="0.55" stroke-width="1.25" fill="none"/>
+    <path d="M26 50 C34 42, 42 34, 50 26" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="38" cy="38" r="3.5" fill="#F3D5B5"/>
+  </g>
+
+  <!-- Pill label -->
+  <g transform="translate(168, 74)">
+    <rect x="0" y="0" width="234" height="26" rx="13" fill="#D4A373" fill-opacity="0.12" stroke="#D4A373" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="14" cy="13" r="3.5" fill="#D4A373"/>
+    <text x="26" y="17" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="1.6" fill="#E6CCB2">FABRIC-IN-THE-LOOP AI STUDIO</text>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="166" y="152" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.2" fill="#FAFAFA">DesoFlow<tspan fill="url(#gold)"> AI</tspan></text>
+
+  <!-- Tagline -->
+  <text x="68" y="206" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="21" font-weight="500" fill="#D4D4D8">See the stitched outfit before the cloth is cut.</text>
+  <text x="68" y="236" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14.5" fill="#A1A1AA">Dual-provider garment visualization powered by Stable Diffusion 1.5, IP-Adapter Plus, ControlNet, and Cloudflare Workers AI.</text>
+
+  <!-- Bottom metric pills -->
+  <g transform="translate(68, 260)">
+    <rect x="0" y="0" width="166" height="28" rx="8" fill="#18181B" stroke="#27272A" stroke-width="1"/>
+    <text x="14" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#E6CCB2">4 Strategies · A/B/C/D</text>
+
+    <rect x="178" y="0" width="186" height="28" rx="8" fill="#18181B" stroke="#27272A" stroke-width="1"/>
+    <text x="192" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#E6CCB2">FFS · ΔE00 · DINOv2 · LPIPS</text>
+
+    <rect x="376" y="0" width="194" height="28" rx="8" fill="#18181B" stroke="#27272A" stroke-width="1"/>
+    <text x="390" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#E6CCB2">Local Python ⇄ Cloudflare</text>
+  </g>
+</svg>

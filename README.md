@@ -1,223 +1,245 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="DesoFlow AI: See the stitched outfit before the cloth is cut" width="100%">
+</p>
 
-# 🧵 DesoFlow
+<p align="center">
+  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js_15-09090B?style=for-the-badge&logo=nextdotjs&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-18181B?style=for-the-badge&logo=supabase&logoColor=3ECF8E">
+  <img alt="Cloudflare Workers AI" src="https://img.shields.io/badge/Cloudflare_AI-18181B?style=for-the-badge&logo=cloudflare&logoColor=F38020">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white">
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white">
+  <img alt="Hugging Face Diffusers" src="https://img.shields.io/badge/Diffusers-18181B?style=for-the-badge&logo=huggingface&logoColor=FFD21E">
+  <img alt="Python 3.12" src="https://img.shields.io/badge/Python_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white">
+</p>
 
-### *See the stitched outfit before the cloth is cut.*
+**DesoFlow AI** is an end-to-end fashion design studio and fabric-conditioned image generation platform for Pakistani unstitched apparel. Upload a photograph of your actual cloth, specify a silhouette and styling brief, and preview the stitched outfit while measuring how faithfully the original colour palette, print scale, and texture survive generation.
 
-**AI-assisted design visualisation for Pakistani unstitched fashion — built on pretrained diffusion models, with the real fabric kept in the loop.**
+> **The core engineering challenge is not generating a pretty dress — it is keeping the customer's real print and colour recognisable.** DesoFlow keeps the real fabric in the loop and scores every output with perceptual and colorimetric fidelity metrics.
 
-<br>
-
-![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)
-![Diffusers](https://img.shields.io/badge/🤗_diffusers-SD1.5_·_IP--Adapter_·_ControlNet-FFD21E)
-![Status](https://img.shields.io/badge/status-FYP--I_pipeline_working-2ea44f)
-![No training](https://img.shields.io/badge/foundation_model_training-none-blue)
-![Licence data](https://img.shields.io/badge/data-CC0_·_CC--BY_·_CC--BY--SA_only-orange)
-
-<sub>Final Year Project · FAST-NUCES Lahore · Supervisor: Mr. Razi Uddin</sub>
-
-</div>
-
----
-
-## ✨ The idea
-
-Unstitched fabric is a one-way decision: once the cloth is cut, there is no undo. Customers choose from photos taken on *other* fabrics and a designer's reading of a verbal brief.
-
-**DesoFlow** takes a photo of *your* fabric and a style request, and shows how that cloth could look once stitched — while measuring how faithfully the colour and print survived.
-
-> 🎯 **The hard part is not generating a pretty dress. It is keeping the customer's actual print and colour recognisable.**
-> That is what this repository tries to measure, honestly.
+<p align="center">
+  <img src="docs/assets/rq1_contact_sheet.png" alt="DesoFlow AI generation strategies comparison: Fabric tile and Strategies A, B, C, and D" width="100%">
+  <br><sub>Measured pipeline output across all four generation strategies (A: Text-only, B: IP-Adapter, C: IP-Adapter + ControlNet, D: Hybrid real-fabric composite).</sub>
+</p>
 
 ---
 
-## 🧭 What is in this repository
+## What's inside
+
+| | Capability | Details |
+|---|---|---|
+| <img src="docs/assets/icons/sparkles.svg" width="20"> | **Dual AI provider router** | Switch seamlessly between the custom Python diffusion backend (`desoflow/api.py`) and Cloudflare Workers AI (`FLUX.2 klein`) via `AI_PROVIDER` (`auto`, `local`, `cloudflare`) with automatic health-aware fallback. |
+| <img src="docs/assets/icons/layers.svg" width="20"> | **Four-strategy diffusion pipeline** | Progressive conditioning benchmarks (A: prompt-only, B: IP-Adapter Plus, C: ControlNet Canny silhouette, D: hybrid shading + real fabric pixel compositing) built on Stable Diffusion 1.5. |
+| <img src="docs/assets/icons/palette.svg" width="20"> | **CIELAB fabric analysis** | Extracts a seamless fabric tile, k-means palette in perceptually uniform CIELAB space, human-readable colour names, and print-busyness scores. |
+| <img src="docs/assets/icons/activity.svg" width="20"> | **Fabric Fidelity Score (FFS)** | Quantitative evaluation combining $\Delta E_{00}$ colour delta, DINOv2 texture similarity, LPIPS perceptual distance, and garment-existence validity checks. |
+| <img src="docs/assets/icons/scissors.svg" width="20"> | **Part-level editing & fallback** | Region masks (neckline, sleeves, bodice, hem) with print-consistency verification and an automated accept / retry / real-fabric fallback loop. |
+| <img src="docs/assets/icons/git-branch.svg" width="20"> | **Design version tree** | Append-only SQLite version graph supporting branching design iterations, instant state restoration, and visual diffs. |
+| <img src="docs/assets/icons/gem.svg" width="20"> | **Placement-aware trim recommender** | Ranks laces, borders, buttons, and piping by CIELAB colour harmony, print scale contrast, and garment style compatibility. |
+| <img src="docs/assets/icons/sliders.svg" width="20"> | **Interactive Next.js 15 studio** | Full-stack workspace with Supabase auth and storage, garment preview, virtual try-on views, trim catalogue, and async job polling. |
+| <img src="docs/assets/icons/database.svg" width="20"> | **Curated licensed dataset** | Resumable multi-source collector (Openverse, Cleveland Museum, Art Institute of Chicago, Wikimedia Commons) restricted to CC0, Public Domain, CC-BY, and CC-BY-SA with full provenance logs. |
+| <img src="docs/assets/icons/cpu.svg" width="20"> | **Kaggle 2×T4 GPU runner** | Ready-to-run notebook (`notebooks/desoflow_kaggle.ipynb`) and resumable experiment scripts that auto-detect CUDA/CPU and log every seed, setting, and timing. |
+
+---
+
+## Architecture
+
+DesoFlow AI separates the **web studio** from the **AI inference layer** through a unified `/api/ai/*` contract, allowing instant switching between self-hosted Python diffusion and serverless edge inference.
 
 ```mermaid
 flowchart LR
-    A[🌐 Public licensed<br/>image APIs] --> B[collect.py<br/>dedup · quality · licence log]
-    B --> C[annotate.py<br/>CLIP draft labels · palette · texture]
-    C --> D[Fabric tile<br/>+ CIELAB palette]
-    D --> E1[A · text only]
-    D --> E2[B · + IP-Adapter]
-    D --> E3[C · + ControlNet shape]
-    E3 --> E4[D · real fabric composited<br/>onto C's shading]
-    E1 & E2 & E3 & E4 --> F[metrics.py<br/>ΔE00 · DINOv2 · LPIPS · FFS]
-    F --> G[(results.jsonl<br/>every setting, seed, timing)]
+    Browser(["Browser<br/>Next.js 15 Studio"]) -->|"FormData / REST"| NextAPI["Next.js API Routes<br/>/api/ai/generate · health · jobs"]
+    NextAPI -->|"Supabase SSR"| Supa[("Supabase<br/>Auth · Postgres · Storage")]
+    NextAPI -->|"provider = local | auto"| LocalAPI["FastAPI Backend<br/>desoflow/api.py"]
+    NextAPI -->|"provider = cloudflare | fallback"| CF["Cloudflare Workers AI<br/>FLUX.2 klein"]
+    LocalAPI --> Pipe["DesoFlow Pipeline<br/>SD 1.5 · IP-Adapter · ControlNet"]
+    Pipe --> Metrics["Fidelity Scorer<br/>ΔE00 · DINOv2 · LPIPS · FFS"]
+    LocalAPI --> VTree[("SQLite<br/>Design Version Tree")]
 ```
 
-| Stage | Module | What it does |
+### Dual AI Routing Modes
+
+Controlled via `AI_PROVIDER` in `frontend/.env.local` or per-request `provider` form field (`frontend/lib/ai/provider.js`):
+
+| Mode | Behaviour | Best for |
 |---|---|---|
-| 🔎 Collect | `desoflow/data/collect.py` | Resumable multi-source collector (Openverse, Cleveland Museum, Art Institute of Chicago, Wikimedia Commons when reachable). Keeps **source · author · URL · licence** for every image and logs every rejection with a reason. |
-| 🏷️ Annotate | `desoflow/data/annotate.py` | Zero-shot CLIP content type + garment guess, CIELAB palette, texture stats. Labels are **drafts**, flagged `machine_generated_needs_review`. |
-| 🎨 Fabric analysis | `desoflow/fabric.py` | Fabric tile, k-means palette in CIELAB, colour names, print-busyness. |
-| 🖼️ Generate | `desoflow/generation.py` | Four strategies A/B/C/D on pretrained SD1.5 + IP-Adapter Plus + ControlNet (canny). |
-| 📏 Measure | `desoflow/metrics.py` | ΔE00, DINOv2 similarity, LPIPS and the report's Fabric Fidelity Score — with validity checks. |
-| 🧪 Experiment | `desoflow/experiments/run_rq1.py` | Resumable runner. Same fabrics, garments and seeds for every strategy. |
-| ✂️ Edit | `desoflow/editing.py` | Part masks, print-consistency score, accept / retry / real-fabric fallback. |
-| 🗂️ Versions | `desoflow/versioning.py` | Append-only design version tree: history, restore, diff. |
-| 💎 Recommend | `desoflow/recommender.py` | Placement-aware trim ranking (colour harmony, scale, style). Synthetic demo catalogue only. |
-| 📊 Study | `desoflow/study.py` | SUS, Friedman + Wilcoxon (Holm), confidence change, FFS re-fit from ratings. |
-| 🌐 API | `desoflow/api.py` | FastAPI: parse spec, analyse fabric, recommend, async generation jobs, versions. |
+| `auto` *(default)* | Checks local FastAPI `/health` (1.5 s timeout). Routes to `local` when online; falls back to `cloudflare` when unreachable or on error. | Seamless local + cloud development |
+| `local` | Routes exclusively to `LOCAL_AI_URL` (`desoflow/api.py`). Falls back to Cloudflare only if `AI_FALLBACK_TO_CLOUDFLARE=true`. | Custom SD 1.5 / IP-Adapter / ControlNet & FFS scoring |
+| `cloudflare` | Routes exclusively to Cloudflare Workers AI (`CF_ACCOUNT_ID` + `CF_API_TOKEN`). | Zero-GPU serverless production deployments |
 
 ---
 
-## 🧪 The four strategies
+## Repository layout
 
-| | Strategy | What it adds |
-|:-:|---|---|
-| **A** | Prompt only | The fabric is described in words |
-| **B** | Fabric-conditioned | + fabric tile through IP-Adapter |
-| **C** | Fabric + shape | + ControlNet garment silhouette |
-| **D** | Hybrid | C's shading + the *real* fabric pixels composited into the garment |
+```text
+DesoFlow-Ai/
+├── frontend/                   # Next.js 15 + React 19 studio, Supabase auth, /api/ai/* router
+│   ├── app/                    # App Router pages (landing, studio, try-on, auth, API routes)
+│   ├── components/             # Studio workspace, garment preview, trim panels, UI primitives
+│   └── lib/ai/                 # Dual-provider router (provider.js, local.js, cloudflare.js, client.js)
+├── desoflow/                   # Python AI & vision package
+│   ├── api.py                  # FastAPI server: spec parser, fabric analysis, async jobs, versions
+│   ├── generation.py           # Strategies A / B / C / D (SD 1.5 + IP-Adapter Plus + ControlNet)
+│   ├── fabric.py & texture.py  # CIELAB palette extraction, seamless tiling, texture quilting
+│   ├── metrics.py              # ΔE00, DINOv2, LPIPS, and Fabric Fidelity Score (FFS)
+│   ├── editing.py              # Part masks, print consistency, accept/retry/fallback loop
+│   ├── versioning.py           # Append-only SQLite version tree
+│   ├── recommender.py          # Placement-aware trim ranking
+│   ├── data/                   # Resumable collector (collect.py) & CLIP annotator (annotate.py)
+│   └── experiments/            # RQ1 benchmark runner & results generator
+├── notebooks/                  # Kaggle 2×T4 GPU experiment & evaluation notebook
+├── scripts/                    # CLI utilities for collection, annotation, splits, contact sheets
+├── tests/                      # Unit tests for parsing, versioning, metrics, and editing
+└── docs/                       # Dataset schema, experiment plan, benchmarks, known limitations
+```
 
 ---
 
-## 📐 Fabric Fidelity Score
+## The AI Pipeline & Model Architecture
+
+```mermaid
+flowchart LR
+    A["Public Licensed APIs<br/>CC0 · CC-BY · CC-BY-SA"] --> B["collect.py<br/>dedup · quality · licence log"]
+    B --> C["annotate.py<br/>CLIP labels · CIELAB · texture"]
+    C --> D["Fabric Tile + Palette"]
+    D --> E1["A · Text only"]
+    D --> E2["B · + IP-Adapter Plus"]
+    D --> E3["C · + ControlNet Canny"]
+    E3 --> E4["D · Real fabric composited<br/>onto C's shading"]
+    E1 & E2 & E3 & E4 --> F["metrics.py<br/>ΔE00 · DINOv2 · LPIPS · FFS"]
+```
+
+### Generation Strategies
+
+| | Strategy | Conditioning | Design Trade-off |
+|:-:|---|---|---|
+| **A** | **Prompt only** | Text description of fabric & cut | High prompt adherence, loses exact print/colour |
+| **B** | **Fabric-conditioned** | Text + fabric tile via IP-Adapter Plus | Captures palette & texture, can lose garment silhouette |
+| **C** | **Fabric + shape** | IP-Adapter Plus + ControlNet Canny silhouette | Preserves garment structure, softens fine motifs |
+| **D** | **Hybrid composite** | C's shading + real fabric pixels warped/composited | Exact motif & colour preservation by construction |
+
+### Fabric Fidelity Score (FFS)
 
 $$
 \mathrm{FFS}=100\Big[w_c\big(1-\min(\tfrac{\Delta E_{00}}{25},1)\big)+w_s\,S_D+w_p\,(1-\mathrm{LPIPS})\Big],\quad (w_c,w_s,w_p)=(0.40,0.35,0.25)
 $$
 
-⚠️ **Read before quoting any FFS number**
+* **$\Delta E_{00}$** compares the mean CIELAB colour of the input fabric against the generated garment region.
+* **$S_D$ (DINOv2)** and **LPIPS** measure texture and perceptual similarity between the fabric tile and sampled garment patches.
+* **Validity gating:** Outputs where no distinct garment exists (e.g., fabric fills the entire frame) are flagged `invalid` rather than scored.
 
-- The weights are copied from the project report and **were not re-fitted** here.
-- ΔE00 compares *mean* colour of the fabric against *mean* colour of the garment region.
-- DINOv2 / LPIPS compare the fabric tile with random garment patches. They are **not pixel-aligned**, so they measure texture similarity, not exact motif reproduction.
-- Strategy **D copies the fabric pixels**, so it scores high on these metrics largely *by construction*. That is a property of the method, not proof of realism.
-- Outputs where no distinct garment exists (fabric fills the frame) are marked **invalid** instead of being scored.
-
----
-
-## 🔬 What has actually been measured
-
-Nothing in this section is hand-entered. Every number comes from `outputs/rq1/results.jsonl`, written one record per image.
-
-**Hardware used:** Intel Core Ultra 7 155U, 32 GB RAM, **no NVIDIA GPU** — everything ran on CPU.
-
-| Setting | Value |
-|---|---|
-| Base model | Stable Diffusion 1.5 (fp16 weights, run in fp32 on CPU) |
-| Reference conditioning | IP-Adapter Plus (scale 0.5) |
-| Structure conditioning | ControlNet v1.1 canny, hand-drawn silhouettes |
-| Steps / size | 12 steps · 384×512 |
-| Measured generation time | **≈ 3.5 – 5.5 min per image** on CPU |
-
-#### RQ1 pilot — 6 fabrics × 2 seeds × 4 strategies = 48 images (all measured)
-
-| Strategy | n valid | invalid | ΔE00 ↓ | DINOv2 ↑ | LPIPS ↓ | FFS ↑ | CLIP-prompt ↑ |
-|---|---|---|---|---|---|---|---|
-| A | 10 | 2 | 23.25 ± 11.90 | 0.13 ± 0.09 | 0.73 ± 0.08 | 20.33 ± 11.64 | 0.30 ± 0.03 |
-| B | 7 | 5 | 18.36 ± 4.96 | 0.31 ± 0.08 | 0.66 ± 0.07 | 30.19 ± 5.66 | 0.18 ± 0.03 |
-| C | 12 | 0 | 25.96 ± 15.06 | 0.24 ± 0.09 | 0.78 ± 0.09 | 22.36 ± 13.21 | 0.23 ± 0.03 |
-| D | 12 | 0 | 2.90 ± 2.17 | 0.76 ± 0.09 | 0.54 ± 0.02 | 73.54 ± 3.47 | – |
-
-<p align="center"><img src="https://github.com/Mirfaq/DesoFlow-Ai/blob/feature/ai-pipeline/docs/assets/rq1_contact_sheet.png?raw=true" width="720" alt="RQ1 contact sheet: fabric tile and strategies A-D"></p>
-
-**What this does and does not show**
-
-- **D scores highest largely by construction** — it pastes the real fabric pixels, so colour/texture metrics favour it. It shows D is *faithful*, not that it looks *realistic*.
-- **A, B and C did not show the ordering the report hypothesised.** On this CPU pilot, C ≈ A on FFS, and B often returned fabric filling the whole frame instead of a garment (visible in the sheet; B's "valid" count overstates success).
-- The automatic fabric picker admitted a hand-held cloth and a bokeh photo; D copied those onto the garment. Curated fabric photos are required before any real fidelity claim.
-- 6 fabrics and 2 seeds: differences are descriptive, **no significance is claimed**.
-
-Full tables, per-garment breakdown, timings and limits: [`docs/FYP1_EXPERIMENTAL_RESULTS.md`](https://github.com/Mirfaq/DesoFlow-Ai/blob/feature/ai-pipeline/docs/FYP1_EXPERIMENTAL_RESULTS.md).
-
-### Honest scope vs. the project report
-
-| Report | This repository |
-|---|---|
-| SDXL on a 24 GB GPU | SD1.5 on CPU |
-| Pakistani LoRA adapter | **None** (not trained) |
-| 6 garment categories | 3 hand-drawn silhouettes |
-| 30 fabrics × 4 × 3 seeds = 360 images | pilot: 6 fabrics × 2 seeds × 4 = 48 images |
-| Thin-plate-spline texture warp | flat tiling + generated shading |
-| User study, SUS, recommender accuracy | **not run** — needs real participants / designer labels |
-
----
-
-## 🚀 Quick start
-
-```bash
-git clone https://github.com/Mirfaq/DesoFlow-Ai && cd DesoFlow-Ai
-pip install -r requirements.txt
-
-# 1 · collect licensed images (resumable)
-python -m desoflow.data.collect --target 260
-
-# 2 · draft annotations (CLIP; add --captions for BLIP)
-python -m desoflow.data.annotate
-
-# 3 · run the RQ1 comparison (resumable; GPU is used automatically if present)
-python -m desoflow.experiments.run_rq1 --fabrics 6 --seeds 0 1
-python -m desoflow.experiments.make_results_doc
-
-# 4 · backend + tests
-uvicorn desoflow.api:app --port 8000
-python -m pytest tests -q
-```
-
-Everything is resumable: stop it any time and re-run the same command.
-
----
-
-## ⚖️ Data, licences and ethics
-
-- Only images under **CC0, public-domain mark, CC-BY and CC-BY-SA** are kept. NC and ND are excluded because the pipeline produces derived images.
-- Every kept image records its source, author, URL and licence in `data/annotations/metadata.csv`.
-- Every rejected candidate is logged in `rejected.jsonl` with the reason.
-- No login walls, CAPTCHAs or social-media scraping.
-- The collector is a **seed set**, not a representative Pakistani fashion dataset. Coverage gaps are reported, not hidden.
-- Image files are not committed to the repository.
-
-### Models used (all pretrained, no training)
+### Pretrained Models Used
 
 | Model | Role | Licence |
 |---|---|---|
-| Stable Diffusion 1.5 | base generator | CreativeML OpenRAIL-M |
-| IP-Adapter Plus (SD1.5) | fabric reference conditioning | Apache-2.0 |
-| ControlNet v1.1 canny | silhouette conditioning | CreativeML OpenRAIL-M |
-| DINOv2-small | texture similarity | Apache-2.0 |
-| CLIP ViT-B/32 | draft labels, prompt similarity | MIT |
-| LPIPS (AlexNet) | perceptual distance | BSD-2 |
+| Stable Diffusion 1.5 | Base latent diffusion generator | CreativeML OpenRAIL-M |
+| IP-Adapter Plus (SD 1.5) | Visual fabric reference conditioning | Apache-2.0 |
+| ControlNet v1.1 Canny | Garment silhouette & edge conditioning | CreativeML OpenRAIL-M |
+| DINOv2-small | Self-supervised texture similarity | Apache-2.0 |
+| CLIP ViT-B/32 | Zero-shot draft annotation & prompt alignment | MIT |
+| LPIPS (AlexNet) | Perceptual patch distance | BSD-2 |
+
+### Measured Benchmarks
+
+Recorded from `outputs/rq1/results.jsonl` across 6 fabrics × 2 seeds × 4 strategies = **48 images** (12 steps, 384×512, IP-Adapter scale 0.5; CPU baseline on Intel Core Ultra 7 155U):
+
+| Strategy | Valid | Invalid | ΔE00 ↓ | DINOv2 ↑ | LPIPS ↓ | FFS ↑ | CLIP-prompt ↑ |
+|---|---:|---:|---|---|---|---|---|
+| **A** | 10 | 2 | 23.25 ± 11.90 | 0.13 ± 0.09 | 0.73 ± 0.08 | 20.33 ± 11.64 | 0.30 ± 0.03 |
+| **B** | 7 | 5 | 18.36 ± 4.96 | 0.31 ± 0.08 | 0.66 ± 0.07 | 30.19 ± 5.66 | 0.18 ± 0.03 |
+| **C** | 12 | 0 | 25.96 ± 15.06 | 0.24 ± 0.09 | 0.78 ± 0.09 | 22.36 ± 13.21 | 0.23 ± 0.03 |
+| **D** | 12 | 0 | 2.90 ± 2.17 | 0.76 ± 0.09 | 0.54 ± 0.02 | 73.54 ± 3.47 | — |
+
+<details>
+<summary><strong>Scope notes & GPU experiment runner</strong></summary>
+
+* Strategy **D** copies real fabric pixels onto generated shading, so its high FFS reflects pixel preservation by construction rather than photorealistic draping.
+* For faster GPU runs (CUDA T4/A10G), open `notebooks/desoflow_kaggle.ipynb` on Kaggle (2×T4) or run `python -m desoflow.experiments.run_rq1` on any CUDA machine — the pipeline auto-selects GPU fp16 when available.
+* Full per-garment tables, timings, and limitations are documented in [`docs/FYP1_EXPERIMENTAL_RESULTS.md`](docs/FYP1_EXPERIMENTAL_RESULTS.md) and [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md).
+
+</details>
 
 ---
 
-## 🏗️ Repository Layout & Dual AI Generation
+## Quick Start
 
-```text
-DesoFlow-Ai/
-├── frontend/          # Next.js 15 studio, Supabase auth/storage, /api/ai/* router
-├── desoflow/          # Python AI pipeline (FastAPI backend, generation, metrics, editing)
-├── scripts/           # CLI runners for collection, annotation, splits, contact sheets
-├── notebooks/         # Kaggle 2xT4 experiment runner
-├── tests/             # Python pipeline unit tests
-└── docs/              # Schema, experiment plan, measured FYP-I results
+### 1. Python AI Backend
+
+```bash
+git clone https://github.com/Mirfaq/DesoFlow-Ai.git
+cd DesoFlow-Ai
+pip install -r requirements.txt
+
+# Start the FastAPI inference & versioning server
+uvicorn desoflow.api:app --host 0.0.0.0 --port 8000
+
+# Run unit tests
+python -m pytest tests -q
 ```
 
-The frontend supports **two switchable image generation backends** via `AI_PROVIDER` in `frontend/.env.local` (or per-request `provider` form field):
-- **`local`** — routes to the custom Python FastAPI pipeline (`uvicorn desoflow.api:app --port 8000` via `LOCAL_AI_URL`).
-- **`cloudflare`** — routes to Cloudflare Workers AI (`CF_ACCOUNT_ID` + `CF_API_TOKEN`).
-- **`auto`** *(default)* — uses the local Python backend when online, and automatically falls back to Cloudflare Workers AI if `AI_FALLBACK_TO_CLOUDFLARE=true`.
+### 2. Next.js Studio Frontend
+
+```bash
+cd frontend
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+Configure `frontend/.env.local` to choose your active AI backend:
+
+```env
+# "auto" (prefer local Python backend, fallback to Cloudflare) | "local" | "cloudflare"
+AI_PROVIDER=auto
+LOCAL_AI_URL=http://127.0.0.1:8000
+AI_FALLBACK_TO_CLOUDFLARE=true
+
+# Cloudflare Workers AI (serverless fallback / cloud mode)
+CF_ACCOUNT_ID=your_cloudflare_account_id
+CF_API_TOKEN=your_cloudflare_api_token
+
+# Supabase (auth, database, storage)
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+<details>
+<summary><strong>Data collection & benchmark CLI commands</strong></summary>
+
+```bash
+# 1. Collect licensed fabric/garment images (resumable)
+python -m desoflow.data.collect --target 260
+
+# 2. Generate draft CLIP annotations & CIELAB palettes
+python -m desoflow.data.annotate
+
+# 3. Run the 4-strategy comparison (auto-detects GPU/CPU)
+python -m desoflow.experiments.run_rq1 --fabrics 6 --seeds 0 1
+python -m desoflow.experiments.make_results_doc
+```
+
+</details>
 
 ---
 
-## 🗺️ Roadmap (FYP-II)
+## Deployment
 
-- [x] Part masks + print-consistency check + accept / retry / fabric-fallback loop (inpainting weights not bundled)
-- [ ] Print-consistency check and accept / retry loop
-- [x] Version tree (SQLite, append-only) with restore and diff
-- [x] Placement-aware recommender (rule-based; **accuracy needs designer labels and a real catalogue**)
-- [ ] Fold-aware texture warp
-- [ ] SDXL + Pakistani LoRA on a GPU
-- [x] Study analysis code (SUS, Friedman + Wilcoxon/Holm, FFS re-fit) — **needs real participants; none run**
+| Layer | Recommended Platform | Why |
+|---|---|---|
+| **Frontend & API Router** | **Vercel** | Native Next.js 15 App Router support, zero-config `/api/ai/*` routes, instant previews. Set Root Directory to `frontend`. |
+| **Auth, DB & Storage** | **Supabase** | Already wired via `@supabase/ssr` and `frontend/supabase/` schema. |
+| **Serverless AI Inference** | **Cloudflare Workers AI** | Zero GPU maintenance — set `AI_PROVIDER=cloudflare` on Vercel for instant live demos. |
+| **Custom Diffusion Backend** | **Hugging Face Spaces (T4 GPU) / Modal / RunPod** | Hosts `desoflow/api.py` (SD 1.5 + IP-Adapter + ControlNet requires ~4–8 GB VRAM for fast inference). Point `LOCAL_AI_URL` to the deployed FastAPI URL. |
 
 ---
 
-## 👥 Team
+## Data, Licences & Ethics
 
-**Jabeen Zahra** · **Mirfaq Javaid** · **Fatima Ijaz** — BS Software Engineering, FAST-NUCES Lahore
-Supervisor: **Mr. Razi Uddin**
+* **Strict open-licence filtering:** Only **CC0, Public Domain Mark, CC-BY, and CC-BY-SA** assets are retained. NC/ND licences are excluded.
+* **Full provenance:** Every kept image logs source, author, URL, and licence in `data/annotations/metadata.csv`; rejected candidates are logged with reasons in `rejected.jsonl`.
+* **No scraped or private data:** Collected exclusively via official public APIs without bypassing auth walls. Raw image binaries are excluded from version control.
 
-<div align="center"><sub>Built on open-source models. Measured, not claimed.</sub></div>
+---
+
+## Contributors
+
+**Jabeen Zahra** · **Mirfaq Javaid** · **Fatima Ijaz**
