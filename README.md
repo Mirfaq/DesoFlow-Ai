@@ -18,8 +18,8 @@
 > **The core engineering challenge is not generating a pretty dress — it is keeping the customer's real print and colour recognisable.** DesoFlow keeps the real fabric in the loop and scores every output with perceptual and colorimetric fidelity metrics.
 
 <p align="center">
-  <img src="docs/assets/rq1_contact_sheet.png" alt="DesoFlow AI generation strategies comparison: Fabric tile and Strategies A, B, C, and D" width="100%">
-  <br><sub>Measured pipeline output across all four generation strategies (A: Text-only, B: IP-Adapter, C: IP-Adapter + ControlNet, D: Hybrid real-fabric composite).</sub>
+  <img src="docs/assets/preview.png" alt="DesoFlow AI Fashion Design Studio" width="100%">
+  <br><sub>DesoFlow AI web studio — live at <a href="https://desoflow-ai.vercel.app">desoflow-ai.vercel.app</a>.</sub>
 </p>
 
 ---
